@@ -21,6 +21,7 @@
 #include "UI_Base.h"
 #include "World.h"
 #include "calllog.h"
+#include "arena_ownership.h"
 #include "platform/arena.h"
 #include "ui_DrawObject.h"
 #include "ui_main.h"
@@ -542,7 +543,7 @@ void tpw_mp_reset() {
     for (int32_t i = 0; i < gAllocatedCount; ++i) std::free(gAllocated[i]);
     gAllocatedCount = 0;
     for (int32_t i = 0; i < gMeshBlockCount; ++i) {
-        if (tpw::InArena(gMeshBlocks[i])) tpw::ArenaFree(gMeshBlocks[i]);
+        if (tpw::ArenaOwns(gMeshBlocks[i])) tpw::ArenaFree(gMeshBlocks[i]);
         else std::free(gMeshBlocks[i]);
     }
     gMeshBlockCount = 0;

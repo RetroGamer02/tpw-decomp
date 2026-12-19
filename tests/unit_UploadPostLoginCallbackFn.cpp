@@ -11,6 +11,7 @@
 #include <malloc/malloc.h>
 
 #include "calllog.h"
+#include "arena_ownership.h"
 #include "platform/arena.h"
 #include "FS_Online.h"
 #include "TPMain.h"
@@ -121,7 +122,7 @@ void tpw_u_cfg(const char* text, int32_t port) {
 // The size of the block gOnlineSystem points to (the size given to the allocator), 0 when null, -1 when it is not an arena block.
 int64_t tpw_u_gsize() {
     if (gOnlineSystem == nullptr) return 0;
-    return tpw::InArena(gOnlineSystem) ? 0 : 1;   // made by operator new (not a pool block)
+    return tpw::ArenaOwns(gOnlineSystem) ? 0 : 1;   // made by operator new (not a pool block)
 }
 void tpw_u_gset(uint64_t p) { gOnlineSystem = reinterpret_cast<CFSOnlineSystem*>(p); }
 int64_t tpw_u_gget() { return static_cast<int64_t>(lab(gOnlineSystem)); }

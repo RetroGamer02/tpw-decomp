@@ -7,6 +7,7 @@
 
 #include "Advisor.h"
 #include "Ptr32.h"
+#include "arena_ownership.h"
 #include "TbDynamicStringTemplate.h"
 #include "m3d2.h"
 #include "TbTList.h"
@@ -47,7 +48,7 @@ public:
     // built in memory from elsewhere (placement new over ::operator new, the tests' flags) is given back to where it came from.
     static void* operator new(size_t size) { return tpw::ArenaAlloc(size); }
     static void operator delete(void* block) {
-        if (tpw::InArena(block)) tpw::ArenaFree(block);
+        if (tpw::ArenaOwns(block)) tpw::ArenaFree(block);
         else ::operator delete(block);
     }
     static void* operator new(size_t, void* place) { return place; }   // in place (the tests' flags)
