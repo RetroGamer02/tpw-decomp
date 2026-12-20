@@ -13,7 +13,6 @@
 
 #include "UI_Base.h"
 #include "platform/arena.h"
-#include "arena_ownership.h"
 
 class InterfaceWindow;
 class InterfaceFont;
@@ -59,7 +58,7 @@ public:
     static void* operator new(size_t size, const std::nothrow_t&) noexcept { return tpw::ArenaAlloc(size); }
     static void* operator new(size_t, void* place) noexcept { return place; }
     static void operator delete(void* block) {
-        if (tpw::ArenaOwns(block)) tpw::ArenaFree(block);
+        if (tpw::InArena(block)) tpw::ArenaFree(block);
         else ::operator delete(block);
     }
     static void operator delete(void* block, const std::nothrow_t&) noexcept { operator delete(block); }
